@@ -17,7 +17,6 @@ import {
   Moon,
   Sun,
   Mail,
-  Phone,
   MapPin,
   Github,
   Linkedin,
@@ -32,8 +31,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si'
 
@@ -85,22 +82,16 @@ export default function Portfolio() {
 
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with payment integration and admin dashboard",
-      tech: ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
-      image: "/placeholder.svg?height=200&width=300",
+      title: "Fieldwork",
+      description: "An installable task workspace with Kanban, table, and calendar views. It stores data in the browser, works offline, and supports optional device sync.",
+      tech: ["React", "TypeScript", "Vite", "Supabase"],
+      url: "https://github.com/mohammedbenbrahim/Fieldwork",
     },
     {
-      title: "Task Management App",
-      description: "Real-time collaborative task management with team features",
-      tech: ["React", "Express", "MongoDB", "Socket.io"],
-      image: "/placeholder.svg?height=200&width=300",
-    },
-    {
-      title: "AI Chat Bot",
-      description: "Intelligent chatbot with natural language processing capabilities",
-      tech: ["Python", "FastAPI", "OpenAI", "React"],
-      image: "/placeholder.svg?height=200&width=300",
+      title: "Helpdesk",
+      description: "A support ticket platform with role-based access and separate workflows for users, agents, and administrators. It includes Docker Compose and Kubernetes configuration.",
+      tech: ["React", "TypeScript", "Express", "MongoDB", "Docker"],
+      url: "https://github.com/mohammedbenbrahim/Helpdesk-app",
     },
   ]
 
@@ -198,7 +189,7 @@ export default function Portfolio() {
               />
             </div>
             <BlurText
-              text="Full-Stack Developer"
+              text="Full-Stack Engineer"
               delay={150}
               animateBy="words"
               direction="top"
@@ -221,7 +212,7 @@ export default function Portfolio() {
             />
             <div className="flex items-center justify-center gap-2 text-base md:text-lg mb-6">
               <MapPin className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-              <span>Casablanca, Morocco</span>
+              <span>Paris, France</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
@@ -248,7 +239,7 @@ export default function Portfolio() {
           <div className="container mx-auto grid md:grid-cols-2 gap-8 items-center">
             <div className="order-2 md:order-1 text-xs">
               <ScrollReveal baseOpacity={0} enableBlur baseRotation={5} blurStrength={10}>
-                I'm a passionate full-stack developer based in Casablanca, Morocco, with expertise in modern web technologies. I love creating efficient, scalable solutions that solve real-world problems.
+                I’m a full-stack engineer based in Paris, open to full-stack roles. My projects cover React interfaces, Node.js APIs, data persistence, and deployment.
               </ScrollReveal>
               <ScrollReveal baseOpacity={0} enableBlur baseRotation={5} blurStrength={10} className="mt-4">
                 With experience in both frontend and backend development, I enjoy working on projects that challenge me to learn new technologies and improve my skills continuously.
@@ -308,20 +299,15 @@ export default function Portfolio() {
         <section id="projects" className="py-12 md:py-16 px-4 bg-muted/50">
           <div className="container mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12">Featured Projects</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {projects.map((project, index) => (
                 <Card key={index} className="hover:shadow-lg transition-shadow">
                   <CardHeader className="p-4 md:p-6">
-                    <Image
-                      src={project.image || "/placeholder.svg"}
-                      alt={project.title}
-                      width={300}
-                      height={200}
-                      className="rounded-lg mb-4 w-full h-40 md:h-48 object-cover"
-                    />
                     <CardTitle className="flex items-center justify-between text-lg md:text-xl">
-                      {project.title}
-                      <ExternalLink className="h-4 w-4" />
+                      <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline">
+                        {project.title}
+                        <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                      </a>
                     </CardTitle>
                     <CardDescription className="text-sm md:text-base">{project.description}</CardDescription>
                   </CardHeader>
@@ -344,22 +330,23 @@ export default function Portfolio() {
             <div className="order-2 lg:order-1 space-y-4">
               <h3 className="text-lg md:text-xl font-semibold mb-4">Contact Information</h3>
               <div className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary" /> <span>mohammedbenbrahim474@gmail.com</span></div>
-              <div className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary" /> <span>+212 696 149 750</span></div>
-              <div className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary" /> <span>Casablanca, Morocco</span></div>
+              <div className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary" /> <span>Paris, France</span></div>
               <div className="flex gap-4 mt-6">
                 <Button variant="outline" size="icon"><a href="https://github.com/mohammedbenbrahim" target="_blank" rel="noopener noreferrer"><Github className="h-4 w-4" /></a></Button>
                 <Button variant="outline" size="icon"><a href="https://www.linkedin.com/in/mohammed-benbrahim-636456239/" target="_blank" rel="noopener noreferrer"><Linkedin className="h-4 w-4" /></a></Button>
               </div>
             </div>
             <Card className="order-1 lg:order-2">
-              <CardHeader className="p-4 md:p-6">
-                <CardTitle className="text-lg md:text-xl">Send Message</CardTitle>
+              <CardHeader>
+                <CardTitle>Hiring for a full-stack role?</CardTitle>
+                <CardDescription>I’m open to full-stack engineering opportunities in Paris.</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4 p-4 md:p-6 pt-0">
-                <Input placeholder="Your Name" className="text-sm md:text-base" />
-                <Input placeholder="Your Email" type="email" className="text-sm md:text-base" />
-                <Textarea placeholder="Your Message" rows={4} className="text-sm md:text-base resize-none" />
-                <Button className="w-full text-sm md:text-base">Send Message</Button>
+              <CardContent>
+                <Button asChild>
+                  <a href="https://www.linkedin.com/in/mohammed-benbrahim-636456239/" target="_blank" rel="noopener noreferrer">
+                    Message me on LinkedIn
+                  </a>
+                </Button>
               </CardContent>
             </Card>
           </div>
